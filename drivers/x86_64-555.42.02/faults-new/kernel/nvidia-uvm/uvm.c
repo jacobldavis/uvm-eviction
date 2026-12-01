@@ -33,6 +33,7 @@
 #include "uvm_va_block.h"
 #include "uvm_tools.h"
 #include "uvm_common.h"
+#include "hpcs_mim.h"
 #include "uvm_linux_ioctl.h"
 #include "uvm_hmm.h"
 #include "uvm_mem.h"
@@ -1142,6 +1143,8 @@ inline bool uvm_hpcs_log_prefetching_enabled(void)
 }
 
 static int hpcs_major_number;
+// warn once when the ring buffer fills up (no reader running)
+bool hpcs_full_warned = false;
 static struct class* hpcs_char_class = NULL;
 static struct device* hpcs_char_device = NULL;
 static struct cdev hpcs_cdev;
@@ -1306,7 +1309,9 @@ ssize_t hpcs_fault_log_write(const struct hpcs_fault_record* record)
     rmb();
     if (unlikely(hpcs_circ_buff.readp == ((hpcs_circ_buff.writep + 1) % HPCS_BUFFER_CAP)))
     {
-        printk("%s: write buffer full\n", HPCS_DEV_NAME);
+        if (!hpcs_full_warned)
+            printk("%s: write buffer full\n", HPCS_DEV_NAME);
+        hpcs_full_warned = true;
         return -EAGAIN;
     }
     hpcs_circ_buff.records.full[hpcs_circ_buff.writep] = *record;
@@ -1321,7 +1326,9 @@ ssize_t hpcs_fault_log_write_short(const struct hpcs_fault_record_short* record)
     rmb();
     if (unlikely(hpcs_circ_buff.readp == ((hpcs_circ_buff.writep + 1) % HPCS_BUFFER_CAP)))
     {
-        printk("%s: write buffer full\n", HPCS_DEV_NAME);
+        if (!hpcs_full_warned)
+            printk("%s: write buffer full\n", HPCS_DEV_NAME);
+        hpcs_full_warned = true;
         return -EAGAIN;
     }
     hpcs_circ_buff.records.less[hpcs_circ_buff.writep] = *record;
@@ -1330,33 +1337,32 @@ ssize_t hpcs_fault_log_write_short(const struct hpcs_fault_record_short* record)
     return 0;
 }
 
-// only for debug, not maintained
-/*
 static ssize_t hpcs_write(struct file *filep, const char __user *buffer, size_t len, loff_t *offset) {
-    // this one is annoying
-    // it basically checks if writing this data will make readp == writep
-    // in other words, if we write this data, the buffer will be full.
-    // In this case, we're going to return an error, because we've already decided
-    // that readp == writep means buffer is empty. That means we'll always waste one slot,
-    // but who cares that's like 8 bytes
-    rmb();
-    if (unlikely(hpcs_circ_buff.readp == ((hpcs_circ_buff.writep + 1) % HPCS_BUFFER_CAP)))
+    struct hpcs_kernel_marker marker;
+    ssize_t ret;
+
+    if (len != sizeof(marker))
+        return -EINVAL;
+    if (copy_from_user(&marker, buffer, sizeof(marker)))
     {
-        printk("hpcs: write buffer full\n");
-        return -EAGAIN;
-    }
-    if(copy_from_user(&hpcs_circ_buff.records[hpcs_circ_buff.writep], buffer, sizeof(struct hpcs_fault_record)))
-    {
-        printk("hpcs: copy_from_user failed for some reason\n");
+        printk("%s: copy_from_user failed for kernel marker\n", HPCS_DEV_NAME);
         return -EFAULT;
     }
-    //printk("hpcs: succesfully copied data %lu from userspace\n", hpcs_circ_buff.records[hpcs_circ_buff.writep].faddr);
-    hpcs_circ_buff.writep = (hpcs_circ_buff.writep + 1) % HPCS_BUFFER_CAP;
-    //printk("hpcs: writep changed to %lu\n", hpcs_circ_buff.writep);
-    wmb();
-    return 0;
+    if (marker.type != HPCS_KERNEL_BEGIN && marker.type != HPCS_KERNEL_END)
+        return -EINVAL;
+
+    if (hpcs_log_short)
+    {
+        struct hpcs_fault_record_short r = {HPCS_ENCODE_ID(marker.kernel_id, marker.type)};
+        ret = hpcs_fault_log_write_short(&r);
+    }
+    else
+    {
+        struct hpcs_fault_record r = {.faddr = marker.kernel_id, .record_type = marker.type};
+        ret = hpcs_fault_log_write(&r);
+    }
+    return ret ? ret : len;
 }
-*/
 
 static int hpcs_open(struct inode *inodep, struct file *filep) {
     printk(KERN_INFO "%s: Device has been opened\n", HPCS_DEV_NAME);
@@ -1372,6 +1378,7 @@ static int hpcs_release(struct inode *inodep, struct file *filep) {
 static struct file_operations hpcs_fops = {
     .open = hpcs_open,
     .read = hpcs_read,
+    .write = hpcs_write,
     .release = hpcs_release,
 };
 
@@ -1481,6 +1488,7 @@ static int uvm_init(void)
 
     // HPCS Lab Logging Interface
     init_hpcs();
+    hpcs_mim_init();
     return 0;
 
 error:
@@ -1523,6 +1531,7 @@ static void uvm_exit(void)
 {
     uvm_tools_exit();
     uvm_chardev_exit();
+    hpcs_mim_exit();
 
     uvm_global_exit();
 
