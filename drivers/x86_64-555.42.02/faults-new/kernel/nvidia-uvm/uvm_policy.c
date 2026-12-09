@@ -476,6 +476,13 @@ NV_STATUS hpcs_mim_apply_policy(uvm_va_space_t *va_space,
         else {
             uvm_va_range_unset_accessed_by(va_range, gpu_id, &local_tracker);
         }
+
+        // 'd' is a soft pin: pages still fault in and the CPU can still take them,
+        // but the range's GPU chunks are evicted only when nothing else is left
+        if (va_range->managed.hpcs_pinned != (label == 'd')) {
+            va_range->managed.hpcs_pinned = label == 'd';
+            hpcs_mim_va_range_mark_resident(va_range);
+        }
     }
 
 done:

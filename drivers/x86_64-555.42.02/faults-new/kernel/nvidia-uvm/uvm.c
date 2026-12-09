@@ -1350,6 +1350,8 @@ static ssize_t hpcs_write(struct file *filep, const char __user *buffer, size_t 
     }
     if (marker.type != HPCS_KERNEL_BEGIN && marker.type != HPCS_KERNEL_END)
         return -EINVAL;
+    if (marker.type == HPCS_KERNEL_BEGIN)
+        hpcs_mim_kernel_begin();
 
     if (hpcs_log_short)
     {

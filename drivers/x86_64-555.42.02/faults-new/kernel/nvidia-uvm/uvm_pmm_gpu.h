@@ -294,6 +294,10 @@ typedef struct uvm_gpu_root_chunk_struct
     // We can use a regular processor id because indirect peers are not allowed
     // between partitioned GPUs when SMC is enabled.
     uvm_processor_mask_t indirect_peers_mapped;
+
+    // Backs an allocation pinned by online MIM, so it goes on the
+    // root_chunks.hpcs_pinned list. Protected by the PMM list lock.
+    bool hpcs_pinned;
 } uvm_gpu_root_chunk_t;
 
 typedef struct
@@ -362,6 +366,10 @@ typedef struct uvm_pmm_gpu_struct
 
         // List of root chunks used by VA blocks
         struct list_head va_block_used;
+
+        // Used root chunks of allocations pinned by online MIM, evicted only
+        // when the other lists are empty
+        struct list_head hpcs_pinned;
 
         // List of chunks needing to be lazily freed and a queue for processing
         // the list. TODO: Bug 3881835: revisit whether to use nv_kthread_q_t
@@ -618,6 +626,10 @@ void uvm_pmm_gpu_mark_root_chunk_used(uvm_pmm_gpu_t *pmm, uvm_gpu_chunk_t *chunk
 
 // Mark an allocated user chunk as unused
 void uvm_pmm_gpu_mark_root_chunk_unused(uvm_pmm_gpu_t *pmm, uvm_gpu_chunk_t *chunk);
+
+// Same as uvm_pmm_gpu_mark_root_chunk_used(), and sets whether online MIM pinned
+// the chunk's allocation
+void uvm_pmm_gpu_mark_root_chunk_pinned(uvm_pmm_gpu_t *pmm, uvm_gpu_chunk_t *chunk, bool pinned);
 
 static bool uvm_gpu_chunk_same_root(uvm_gpu_chunk_t *chunk1, uvm_gpu_chunk_t *chunk2)
 {

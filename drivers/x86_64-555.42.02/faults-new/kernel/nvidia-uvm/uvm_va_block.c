@@ -42,6 +42,7 @@
 #include "uvm_va_space_mm.h"
 #include "uvm_test_ioctl.h"
 #include "uvm_conf_computing.h"
+#include "hpcs_mim.h"
 
 typedef enum
 {
@@ -3638,7 +3639,22 @@ static void block_mark_memory_used(uvm_va_block_t *block, uvm_processor_id_t id)
         uvm_parent_gpu_supports_eviction(gpu->parent)) {
         // The chunk has to be there if this GPU is resident
         UVM_ASSERT(uvm_processor_mask_test(&block->resident, id));
-        uvm_pmm_gpu_mark_root_chunk_used(&gpu->pmm, uvm_va_block_gpu_state_get(block, gpu->id)->chunks[0]);
+        uvm_pmm_gpu_mark_root_chunk_pinned(&gpu->pmm,
+                                           uvm_va_block_gpu_state_get(block, gpu->id)->chunks[0],
+                                           block->va_range && block->va_range->managed.hpcs_pinned);
+    }
+}
+
+void hpcs_mim_va_range_mark_resident(uvm_va_range_t *va_range)
+{
+    uvm_va_block_t *block;
+    uvm_gpu_id_t id;
+
+    for_each_va_block_in_va_range(va_range, block) {
+        uvm_mutex_lock(&block->lock);
+        for_each_gpu_id_in_mask(id, &block->resident)
+            block_mark_memory_used(block, id);
+        uvm_mutex_unlock(&block->lock);
     }
 }
 
