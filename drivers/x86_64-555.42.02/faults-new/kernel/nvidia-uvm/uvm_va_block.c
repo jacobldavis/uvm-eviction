@@ -3645,6 +3645,20 @@ static void block_mark_memory_used(uvm_va_block_t *block, uvm_processor_id_t id)
     }
 }
 
+NvU64 hpcs_mim_va_range_gpu_pages(uvm_va_range_t *va_range, uvm_processor_id_t gpu_id)
+{
+    uvm_va_block_t *block;
+    NvU64 pages = 0;
+
+    for_each_va_block_in_va_range(va_range, block) {
+        uvm_mutex_lock(&block->lock);
+        if (uvm_processor_mask_test(&block->resident, gpu_id))
+            pages += uvm_page_mask_weight(uvm_va_block_resident_mask_get(block, gpu_id, NUMA_NO_NODE));
+        uvm_mutex_unlock(&block->lock);
+    }
+    return pages;
+}
+
 void hpcs_mim_va_range_mark_resident(uvm_va_range_t *va_range)
 {
     uvm_va_block_t *block;

@@ -431,8 +431,12 @@ NV_STATUS hpcs_mim_apply_policy(uvm_va_space_t *va_space,
                                 NvU64 base,
                                 NvU64 length,
                                 uvm_processor_id_t gpu_id,
-                                char label)
+                                char label,
+                                bool prefetch,
+                                bool h_map,
+                                NvU64 *gpu_pages)
 {
+    NvU64 t0, pref_ns = 0, map_ns = 0;
     uvm_tracker_t local_tracker = UVM_TRACKER_INIT();
     uvm_va_range_t *va_range;
     uvm_va_range_t *first_va_range_to_migrate = NULL;
@@ -446,11 +450,18 @@ NV_STATUS hpcs_mim_apply_policy(uvm_va_space_t *va_space,
     mm = uvm_va_space_mm_retain_lock(va_space);
     uvm_va_space_down_write(va_space);
 
+    *gpu_pages = 0;
     if (uvm_api_range_type_check(va_space, mm, base, length) != UVM_API_RANGE_TYPE_MANAGED) {
         status = NV_ERR_INVALID_ADDRESS;
         goto done;
     }
 
+    if (UVM_ID_IS_GPU(gpu_id)) {
+        uvm_for_each_managed_va_range_in_contig(va_range, va_space, base, last_address)
+            *gpu_pages += hpcs_mim_va_range_gpu_pages(va_range, gpu_id);
+    }
+
+    t0 = NV_GETTIME();
     status = preferred_location_set(va_space,
                                     mm,
                                     base,
@@ -459,6 +470,7 @@ NV_STATUS hpcs_mim_apply_policy(uvm_va_space_t *va_space,
                                     NUMA_NO_NODE,
                                     &first_va_range_to_migrate,
                                     &local_tracker);
+    pref_ns = NV_GETTIME() - t0;
     if (status != NV_OK)
         goto done;
 
@@ -468,8 +480,11 @@ NV_STATUS hpcs_mim_apply_policy(uvm_va_space_t *va_space,
             status = NV_ERR_INVALID_ADDRESS;
             goto done;
         }
-        if (label == 'h') {
+        // accessed by maps the CPU pages on the GPU now; without h_map the GPU faults them in remotely
+        if (label == 'h' && h_map) {
+            t0 = NV_GETTIME();
             status = uvm_va_range_set_accessed_by(va_range, gpu_id, mm, &local_tracker);
+            map_ns += NV_GETTIME() - t0;
             if (status != NV_OK)
                 goto done;
         }
@@ -487,11 +502,28 @@ NV_STATUS hpcs_mim_apply_policy(uvm_va_space_t *va_space,
 
 done:
     tracker_status = uvm_tracker_wait_deinit(&local_tracker);
+    if (status == NV_OK)
+        status = tracker_status;
+    if (status == NV_OK && label == 'h')
+        printk(KERN_INFO "hpcs_mim: 0x%llx h: preferred location %llu ms, accessed by %llu ms\n",
+               base, pref_ns / 1000000, map_ns / 1000000);
 
-    uvm_va_space_up_write(va_space);
+    // a failed prefetch leaves the label in place; faults bring the pages in instead
+    if (status == NV_OK && label == 'd' && prefetch && UVM_ID_IS_GPU(gpu_id)) {
+        NV_STATUS prefetch_status;
+
+        uvm_va_space_downgrade_write(va_space);
+        prefetch_status = hpcs_mim_migrate(va_space, mm, base, length, gpu_id);
+        uvm_va_space_up_read(va_space);
+        if (prefetch_status != NV_OK)
+            printk(KERN_INFO "hpcs_mim: prefetch of 0x%llx failed: %s\n", base, nvstatusToString(prefetch_status));
+    }
+    else {
+        uvm_va_space_up_write(va_space);
+    }
     uvm_va_space_mm_release_unlock(va_space, mm);
 
-    return status == NV_OK ? tracker_status : status;
+    return status;
 }
 
 NV_STATUS uvm_api_unset_preferred_location(const UVM_UNSET_PREFERRED_LOCATION_PARAMS *params, struct file *filp)

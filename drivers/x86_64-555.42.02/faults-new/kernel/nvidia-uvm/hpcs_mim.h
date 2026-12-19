@@ -13,17 +13,31 @@ void hpcs_mim_range_destroyed(uvm_va_space_t *va_space, NvU64 start);
 void hpcs_mim_va_space_destroyed(uvm_va_space_t *va_space);
 void hpcs_mim_record_batch(uvm_gpu_t *gpu, uvm_fault_service_batch_context_t *batch_context);
 void hpcs_mim_record_cpu_fault(uvm_va_space_t *va_space, NvU64 addr);
+void hpcs_mim_record_eviction(uvm_va_space_t *va_space, NvU64 addr, NvU64 bytes);
 void hpcs_mim_kernel_begin(void);
 
-// in uvm_va_block.c: re-sort the range's GPU-resident root chunks after its pin flag changed
+// in uvm_va_block.c: re-sort the range's GPU-resident root chunks after its pin flag changed,
+// and count the range's pages resident on a GPU
 void hpcs_mim_va_range_mark_resident(uvm_va_range_t *va_range);
+NvU64 hpcs_mim_va_range_gpu_pages(uvm_va_range_t *va_range, uvm_processor_id_t gpu_id);
+
+// in uvm_migrate.c: move a pinned range to its GPU
+NV_STATUS hpcs_mim_migrate(uvm_va_space_t *va_space,
+                           struct mm_struct *mm,
+                           NvU64 base,
+                           NvU64 length,
+                           uvm_processor_id_t dest_id);
 
 // in uvm_policy.c: 'h' sets preferred location CPU + accessed by gpu_id, 'm' unsets both,
-// 'd' unsets both and pins the range (its GPU chunks are evicted last)
+// 'd' unsets both and pins the range (its GPU chunks are evicted last), then moves it to the GPU
+// if prefetch. 'h' sets accessed by only with h_map. gpu_pages gets the range's GPU-resident pages before the change
 NV_STATUS hpcs_mim_apply_policy(uvm_va_space_t *va_space,
                                 NvU64 base,
                                 NvU64 length,
                                 uvm_processor_id_t gpu_id,
-                                char label);
+                                char label,
+                                bool prefetch,
+                                bool h_map,
+                                NvU64 *gpu_pages);
 
 #endif
