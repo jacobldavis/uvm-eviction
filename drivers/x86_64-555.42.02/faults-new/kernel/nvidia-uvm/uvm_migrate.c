@@ -835,6 +835,26 @@ static NV_STATUS semaphore_release(NvU64 semaphore_address,
     return semaphore_release_from_gpu(gpu, semaphore_pool, semaphore_address, semaphore_payload, tracker_ptr);
 }
 
+// Online MIM: move a pinned range to its GPU. va_space lock held, mm locked if not NULL
+NV_STATUS hpcs_mim_migrate(uvm_va_space_t *va_space,
+                           struct mm_struct *mm,
+                           NvU64 base,
+                           NvU64 length,
+                           uvm_processor_id_t dest_id)
+{
+    uvm_tracker_t tracker = UVM_TRACKER_INIT();
+    uvm_va_range_t *va_range = uvm_va_range_find(va_space, base);
+    NV_STATUS status;
+    NV_STATUS tracker_status;
+
+    if (!va_range || va_range->type != UVM_VA_RANGE_TYPE_MANAGED)
+        return NV_ERR_INVALID_ADDRESS;
+
+    status = uvm_migrate(va_space, mm, base, length, dest_id, NUMA_NO_NODE, 0, va_range, &tracker);
+    tracker_status = uvm_tracker_wait_deinit(&tracker);
+    return status == NV_OK ? tracker_status : status;
+}
+
 NV_STATUS uvm_migrate_init(void)
 {
     NV_STATUS status = uvm_migrate_pageable_init();

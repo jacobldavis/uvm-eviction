@@ -1,0 +1,409 @@
+nohup: ignoring input
+Running experiment: x86_64-555.42.02_faults-new_omim_100_m_MVT
+Installing kernel module at /uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/
+/uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/nvidia-uvm.ko
+Unloading nvidia-uvm (if loaded)
+Unexpected error while removing nvidia-uvm:
+rmmod: ERROR: Module nvidia_uvm is in use
+
+Attempt 1 failed: 
+
+  RAN: /usr/bin/sudo rmmod nvidia-uvm
+
+  STDOUT:
+
+
+  STDERR:
+rmmod: ERROR: Module nvidia_uvm is in use
+
+Unloading nvidia-uvm (if loaded)
+Unexpected error while removing nvidia-uvm:
+rmmod: ERROR: Module nvidia_uvm is in use
+
+Attempt 2 failed: 
+
+  RAN: /usr/bin/sudo rmmod nvidia-uvm
+
+  STDOUT:
+
+
+  STDERR:
+rmmod: ERROR: Module nvidia_uvm is in use
+
+Unloading nvidia-uvm (if loaded)
+Loading nvidia-uvm with args: ['hpcs_online_mim=1']
+Build benchmark
+Starting execution
+taskset 0xFFFFFFFF ./run_numa.sh 12 -p m
+Setting environment variable TIMEOUT=600.0
+od: ERROR: Module nvidia_uvm is in use
+
+Waiting on process to die
+Execution time: 28.767046252265573 seconds
+out: b''
+err: None
+Finished x86_64-555.42.02_faults-new_omim_100_mddd_ATAX
+Running experiment: x86_64-555.42.02_faults-new_omim_100_mddd_ATAX
+Installing kernel module at /uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/
+/uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/nvidia-uvm.ko
+Unloading nvidia-uvm (if loaded)
+Loading nvidia-uvm with args: ['hpcs_online_mim=1']
+Build benchmark
+Starting execution
+taskset 0xFFFFFFFF ./run_numa.sh 12 -p mddd
+Setting environment variable TIMEOUT=600.0
+Waiting on process to die
+Execution time: 30.78708112053573 seconds
+out: b''
+err: None
+Finished x86_64-555.42.02_faults-new_omim_100_mddd_ATAX
+Waiting on process to die
+Execution time: 28.991113405674696 seconds
+out: b''
+err: None
+Finished x86_64-555.42.02_faults-new_omim_100_m_MVT
+Running experiment: x86_64-555.42.02_faults-new_omim_100_m_MVT
+Installing kernel module at /uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/
+/uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/nvidia-uvm.ko
+Unloading nvidia-uvm (if loaded)
+Loading nvidia-uvm with args: ['hpcs_online_mim=1']
+Build benchmark
+Starting execution
+taskset 0xFFFFFFFF ./run_numa.sh 12 -p m
+Setting environment variable TIMEOUT=600.0
+Waiting on process to die
+Execution time: 29.983780974522233 seconds
+out: b''
+err: None
+Finished x86_64-555.42.02_faults-new_omim_100_m_MVT
+Running experiment: x86_64-555.42.02_faults-new_omim_100_m_MVT
+Installing kernel module at /uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/
+/uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/nvidia-uvm.ko
+Unloading nvidia-uvm (if loaded)
+Loading nvidia-uvm with args: ['hpcs_online_mim=1']
+Build benchmark
+Starting execution
+taskset 0xFFFFFFFF ./run_numa.sh 12 -p m
+Setting environment variable TIMEOUT=600.0
+Waiting on process to die
+Execution time: 30.366921689361334 seconds
+out: b''
+err: None
+Finished x86_64-555.42.02_faults-new_omim_100_m_MVT
+Running experiment: x86_64-555.42.02_faults-new_omim_100_mddd_ATAX
+Installing kernel module at /uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/
+/uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/nvidia-uvm.ko
+Unloading nvidia-uvm (if loaded)
+Loading nvidia-uvm with args: ['hpcs_online_mim=1']
+Build benchmark
+Starting execution
+taskset 0xFFFFFFFF ./run_numa.sh 12 -p mddd
+Setting environment variable TIMEOUT=600.0
+Waiting on process to die
+Execution time: 29.95941704697907 seconds
+out: b''
+err: None
+Finished x86_64-555.42.02_faults-new_omim_100_mddd_ATAX
+Running experiment: x86_64-555.42.02_faults-new_omim_100_mddd_ATAX
+Installing kernel module at /uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/
+/uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/nvidia-uvm.ko
+Unloading nvidia-uvm (if loaded)
+Loading nvidia-uvm with args: ['hpcs_online_mim=1']
+Build benchmark
+Starting execution
+taskset 0xFFFFFFFF ./run_numa.sh 12 -p mddd
+Setting environment variable TIMEOUT=600.0
+Waiting on process to die
+Execution time: 30.636124319396913 seconds
+out: b''
+err: None
+Finished x86_64-555.42.02_faults-new_omim_100_mddd_ATAX
+Running experiment: x86_64-555.42.02_faults-new_omim_100_mddd_ATAX
+Installing kernel module at /uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/
+/uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/nvidia-uvm.ko
+Unloading nvidia-uvm (if loaded)
+Loading nvidia-uvm with args: ['hpcs_online_mim=1']
+Build benchmark
+Starting execution
+taskset 0xFFFFFFFF ./run_numa.sh 12 -p mddd
+Setting environment variable TIMEOUT=600.0
+Waiting on process to die
+Execution time: 30.09170252736658 seconds
+out: b''
+err: None
+Finished x86_64-555.42.02_faults-new_omim_100_mddd_ATAX
+Running experiment: x86_64-555.42.02_faults-new_omim_100_mdddd_BICG
+Installing kernel module at /uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/
+/uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/nvidia-uvm.ko
+Unloading nvidia-uvm (if loaded)
+Loading nvidia-uvm with args: ['hpcs_online_mim=1']
+Build benchmark
+Starting execution
+taskset 0xFFFFFFFF ./run_numa.sh 12 -p mdddd
+Setting environment variable TIMEOUT=600.0
+Waiting on process to die
+Execution time: 21.385429120622575 seconds
+out: b''
+err: None
+Finished x86_64-555.42.02_faults-new_omim_100_mdddd_BICG
+Running experiment: x86_64-555.42.02_faults-new_omim_100_mdddd_BICG
+Installing kernel module at /uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/
+/uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/nvidia-uvm.ko
+Unloading nvidia-uvm (if loaded)
+Loading nvidia-uvm with args: ['hpcs_online_mim=1']
+Build benchmark
+Starting execution
+taskset 0xFFFFFFFF ./run_numa.sh 12 -p mdddd
+Setting environment variable TIMEOUT=600.0
+Waiting on process to die
+Execution time: 21.489796387962997 seconds
+out: b''
+err: None
+Finished x86_64-555.42.02_faults-new_omim_100_mdddd_BICG
+Running experiment: x86_64-555.42.02_faults-new_omim_100_mdddd_BICG
+Installing kernel module at /uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/
+/uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/nvidia-uvm.ko
+Unloading nvidia-uvm (if loaded)
+Loading nvidia-uvm with args: ['hpcs_online_mim=1']
+Build benchmark
+Starting execution
+taskset 0xFFFFFFFF ./run_numa.sh 12 -p mdddd
+Setting environment variable TIMEOUT=600.0
+Waiting on process to die
+Execution time: 21.447025638073683 seconds
+out: b''
+err: None
+Finished x86_64-555.42.02_faults-new_omim_100_mdddd_BICG
+Running experiment: x86_64-555.42.02_faults-new_omim_100_mmmmmmmmm_cg
+Installing kernel module at /uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/
+/uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/nvidia-uvm.ko
+Unloading nvidia-uvm (if loaded)
+Loading nvidia-uvm with args: ['hpcs_online_mim=1']
+Build benchmark
+Starting execution
+taskset 0xFFFFFFFF ./run_numa.sh 12 -p mmmmmmmmm
+Setting environment variable TIMEOUT=12000.0
++ logbase=cg_onlinemim2
++ exe=./conjugateGradientUM
++ cmd='./conjugateGradientUM -s=12 -p mmmmmmmmm'
++ out='./conjugateGradientUM 12 -p mmmmmmmmm'
++ ../common/numa_exp.sh cg_onlinemim2 './conjugateGradientUM -s=12 -p mmmmmmmmm' './conjugateGradientUM 12 -p mmmmmmmmm'
+Waiting on process to die
+Execution time: 25.74811285547912 seconds
+out: b''
+err: None
+Finished x86_64-555.42.02_faults-new_omim_100_mmmmmmmmm_cg
+Running experiment: x86_64-555.42.02_faults-new_omim_100_mmmmmmmmm_cg
+Installing kernel module at /uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/
+/uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/nvidia-uvm.ko
+Unloading nvidia-uvm (if loaded)
+Loading nvidia-uvm with args: ['hpcs_online_mim=1']
+Build benchmark
+Starting execution
+taskset 0xFFFFFFFF ./run_numa.sh 12 -p mmmmmmmmm
+Setting environment variable TIMEOUT=12000.0
++ logbase=cg_onlinemim2
++ exe=./conjugateGradientUM
++ cmd='./conjugateGradientUM -s=12 -p mmmmmmmmm'
++ out='./conjugateGradientUM 12 -p mmmmmmmmm'
++ ../common/numa_exp.sh cg_onlinemim2 './conjugateGradientUM -s=12 -p mmmmmmmmm' './conjugateGradientUM 12 -p mmmmmmmmm'
+Waiting on process to die
+Execution time: 25.745181450620294 seconds
+out: b''
+err: None
+Finished x86_64-555.42.02_faults-new_omim_100_mmmmmmmmm_cg
+Running experiment: x86_64-555.42.02_faults-new_omim_100_mmmmmmmmm_cg
+Installing kernel module at /uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/
+/uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/nvidia-uvm.ko
+Unloading nvidia-uvm (if loaded)
+Loading nvidia-uvm with args: ['hpcs_online_mim=1']
+Build benchmark
+Starting execution
+taskset 0xFFFFFFFF ./run_numa.sh 12 -p mmmmmmmmm
+Setting environment variable TIMEOUT=12000.0
++ logbase=cg_onlinemim2
++ exe=./conjugateGradientUM
++ cmd='./conjugateGradientUM -s=12 -p mmmmmmmmm'
++ out='./conjugateGradientUM 12 -p mmmmmmmmm'
++ ../common/numa_exp.sh cg_onlinemim2 './conjugateGradientUM -s=12 -p mmmmmmmmm' './conjugateGradientUM 12 -p mmmmmmmmm'
+Waiting on process to die
+Execution time: 25.791841888800263 seconds
+out: b''
+err: None
+Finished x86_64-555.42.02_faults-new_omim_100_mmmmmmmmm_cg
+Running experiment: x86_64-555.42.02_faults-new_omim_minmb_100_mmmmmmmmmmmmmmmmmmmm_tealeaf
+Installing kernel module at /uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/
+/uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/nvidia-uvm.ko
+Unloading nvidia-uvm (if loaded)
+Loading nvidia-uvm with args: ['hpcs_online_mim=1', 'hpcs_mim_min_mb=512']
+Build benchmark
+Starting execution
+taskset 0xFFFFFFFF ./run_numa.sh 12 -p mmmmmmmmmmmmmmmmmmmm
+Setting environment variable TIMEOUT=12000.0
++ logbase=tealeaf_onlinemim2
++ exe=./tealeaf
++ cmd='./tealeaf -p mmmmmmmmmmmmmmmmmmmm'
++ out='./tealeaf 12 -p mmmmmmmmmmmmmmmmmmmm'
++ python3 gentea.py 12
++ ../common/numa_exp.sh tealeaf_onlinemim2 './tealeaf -p mmmmmmmmmmmmmmmmmmmm' './tealeaf 12 -p mmmmmmmmmmmmmmmmmmmm'
+Waiting on process to die
+Execution time: 370.4743609726429 seconds
+out: b''
+err: None
+Finished x86_64-555.42.02_faults-new_omim_minmb_100_mmmmmmmmmmmmmmmmmmmm_tealeaf
+Running experiment: x86_64-555.42.02_faults-new_omim_minmb_100_mmmmmmmmmmmmmmmmmmmm_tealeaf
+Installing kernel module at /uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/
+/uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/nvidia-uvm.ko
+Unloading nvidia-uvm (if loaded)
+Loading nvidia-uvm with args: ['hpcs_online_mim=1', 'hpcs_mim_min_mb=512']
+Build benchmark
+Starting execution
+taskset 0xFFFFFFFF ./run_numa.sh 12 -p mmmmmmmmmmmmmmmmmmmm
+Setting environment variable TIMEOUT=12000.0
++ logbase=tealeaf_onlinemim2
++ exe=./tealeaf
++ cmd='./tealeaf -p mmmmmmmmmmmmmmmmmmmm'
++ out='./tealeaf 12 -p mmmmmmmmmmmmmmmmmmmm'
++ python3 gentea.py 12
++ ../common/numa_exp.sh tealeaf_onlinemim2 './tealeaf -p mmmmmmmmmmmmmmmmmmmm' './tealeaf 12 -p mmmmmmmmmmmmmmmmmmmm'
+Waiting on process to die
+Execution time: 364.89648817665875 seconds
+out: b''
+err: None
+Finished x86_64-555.42.02_faults-new_omim_minmb_100_mmmmmmmmmmmmmmmmmmmm_tealeaf
+Running experiment: x86_64-555.42.02_faults-new_omim_125_mmmmmmmmm_cg
+Installing kernel module at /uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/
+/uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/nvidia-uvm.ko
+Unloading nvidia-uvm (if loaded)
+Loading nvidia-uvm with args: ['hpcs_online_mim=1']
+Build benchmark
+Starting execution
+taskset 0xFFFFFFFF ./run_numa.sh 15 -p mmmmmmmmm
+Setting environment variable TIMEOUT=12000.0
++ logbase=cg_onlinemim2
++ exe=./conjugateGradientUM
++ cmd='./conjugateGradientUM -s=15 -p mmmmmmmmm'
++ out='./conjugateGradientUM 15 -p mmmmmmmmm'
++ ../common/numa_exp.sh cg_onlinemim2 './conjugateGradientUM -s=15 -p mmmmmmmmm' './conjugateGradientUM 15 -p mmmmmmmmm'
+Waiting on process to die
+Execution time: 80.41712971776724 seconds
+out: b''
+err: None
+Finished x86_64-555.42.02_faults-new_omim_125_mmmmmmmmm_cg
+Running experiment: x86_64-555.42.02_faults-new_omim_125_mmmmmmmmm_cg
+Installing kernel module at /uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/
+/uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/nvidia-uvm.ko
+Unloading nvidia-uvm (if loaded)
+Loading nvidia-uvm with args: ['hpcs_online_mim=1']
+Build benchmark
+Starting execution
+taskset 0xFFFFFFFF ./run_numa.sh 15 -p mmmmmmmmm
+Setting environment variable TIMEOUT=12000.0
++ logbase=cg_onlinemim2
++ exe=./conjugateGradientUM
++ cmd='./conjugateGradientUM -s=15 -p mmmmmmmmm'
++ out='./conjugateGradientUM 15 -p mmmmmmmmm'
++ ../common/numa_exp.sh cg_onlinemim2 './conjugateGradientUM -s=15 -p mmmmmmmmm' './conjugateGradientUM 15 -p mmmmmmmmm'
+Waiting on process to die
+Execution time: 80.44088444579393 seconds
+out: b''
+err: None
+Finished x86_64-555.42.02_faults-new_omim_125_mmmmmmmmm_cg
+Running experiment: x86_64-555.42.02_faults-new_omim_125_mmmmmmmmm_cg
+Installing kernel module at /uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/
+/uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/nvidia-uvm.ko
+Unloading nvidia-uvm (if loaded)
+Loading nvidia-uvm with args: ['hpcs_online_mim=1']
+Build benchmark
+Starting execution
+taskset 0xFFFFFFFF ./run_numa.sh 15 -p mmmmmmmmm
+Setting environment variable TIMEOUT=12000.0
++ logbase=cg_onlinemim2
++ exe=./conjugateGradientUM
++ cmd='./conjugateGradientUM -s=15 -p mmmmmmmmm'
++ out='./conjugateGradientUM 15 -p mmmmmmmmm'
++ ../common/numa_exp.sh cg_onlinemim2 './conjugateGradientUM -s=15 -p mmmmmmmmm' './conjugateGradientUM 15 -p mmmmmmmmm'
+Waiting on process to die
+Execution time: 80.53727293200791 seconds
+out: b''
+err: None
+Finished x86_64-555.42.02_faults-new_omim_125_mmmmmmmmm_cg
+Running experiment: x86_64-555.42.02_faults-new_omim_minmb_125_mmmmmmmmmmmmmmmmmmmm_tealeaf
+Installing kernel module at /uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/
+/uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/nvidia-uvm.ko
+Unloading nvidia-uvm (if loaded)
+Loading nvidia-uvm with args: ['hpcs_online_mim=1', 'hpcs_mim_min_mb=512']
+Build benchmark
+Starting execution
+taskset 0xFFFFFFFF ./run_numa.sh 15 -p mmmmmmmmmmmmmmmmmmmm
+Setting environment variable TIMEOUT=12000.0
++ logbase=tealeaf_onlinemim2
++ exe=./tealeaf
++ cmd='./tealeaf -p mmmmmmmmmmmmmmmmmmmm'
++ out='./tealeaf 15 -p mmmmmmmmmmmmmmmmmmmm'
++ python3 gentea.py 15
++ ../common/numa_exp.sh tealeaf_onlinemim2 './tealeaf -p mmmmmmmmmmmmmmmmmmmm' './tealeaf 15 -p mmmmmmmmmmmmmmmmmmmm'
+Waiting on process to die
+Execution time: 465.9757067784667 seconds
+out: b''
+err: None
+Finished x86_64-555.42.02_faults-new_omim_minmb_125_mmmmmmmmmmmmmmmmmmmm_tealeaf
+Running experiment: x86_64-555.42.02_faults-new_omim_minmb_125_mmmmmmmmmmmmmmmmmmmm_tealeaf
+Installing kernel module at /uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/
+/uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/nvidia-uvm.ko
+Unloading nvidia-uvm (if loaded)
+Loading nvidia-uvm with args: ['hpcs_online_mim=1', 'hpcs_mim_min_mb=512']
+Build benchmark
+Starting execution
+taskset 0xFFFFFFFF ./run_numa.sh 15 -p mmmmmmmmmmmmmmmmmmmm
+Setting environment variable TIMEOUT=12000.0
++ logbase=tealeaf_onlinemim2
++ exe=./tealeaf
++ cmd='./tealeaf -p mmmmmmmmmmmmmmmmmmmm'
++ out='./tealeaf 15 -p mmmmmmmmmmmmmmmmmmmm'
++ python3 gentea.py 15
++ ../common/numa_exp.sh tealeaf_onlinemim2 './tealeaf -p mmmmmmmmmmmmmmmmmmmm' './tealeaf 15 -p mmmmmmmmmmmmmmmmmmmm'
+Waiting on process to die
+Execution time: 465.91802360024303 seconds
+out: b''
+err: None
+Finished x86_64-555.42.02_faults-new_omim_minmb_125_mmmmmmmmmmmmmmmmmmmm_tealeaf
+Running experiment: x86_64-555.42.02_faults-new_omim_stable_100_mmmmmmmmm_cg
+Installing kernel module at /uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/
+/uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/nvidia-uvm.ko
+Unloading nvidia-uvm (if loaded)
+Loading nvidia-uvm with args: ['hpcs_online_mim=1', 'hpcs_mim_stable=2']
+Build benchmark
+Starting execution
+taskset 0xFFFFFFFF ./run_numa.sh 12 -p mmmmmmmmm
+Setting environment variable TIMEOUT=12000.0
++ logbase=cg_onlinemim2_stable2
++ exe=./conjugateGradientUM
++ cmd='./conjugateGradientUM -s=12 -p mmmmmmmmm'
++ out='./conjugateGradientUM 12 -p mmmmmmmmm'
++ ../common/numa_exp.sh cg_onlinemim2_stable2 './conjugateGradientUM -s=12 -p mmmmmmmmm' './conjugateGradientUM 12 -p mmmmmmmmm'
+Waiting on process to die
+Execution time: 25.770665467716753 seconds
+out: b''
+err: None
+Finished x86_64-555.42.02_faults-new_omim_stable_100_mmmmmmmmm_cg
+Running experiment: x86_64-555.42.02_faults-new_omim_stable_100_mmmmmmmmm_cg
+Installing kernel module at /uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/
+/uvm-eviction/drivers/x86_64-555.42.02/faults-new/kernel/nvidia-uvm.ko
+Unloading nvidia-uvm (if loaded)
+Loading nvidia-uvm with args: ['hpcs_online_mim=1', 'hpcs_mim_stable=2']
+Build benchmark
+Starting execution
+taskset 0xFFFFFFFF ./run_numa.sh 12 -p mmmmmmmmm
+Setting environment variable TIMEOUT=12000.0
++ logbase=cg_onlinemim2_stable2
++ exe=./conjugateGradientUM
++ cmd='./conjugateGradientUM -s=12 -p mmmmmmmmm'
++ out='./conjugateGradientUM 12 -p mmmmmmmmm'
++ ../common/numa_exp.sh cg_onlinemim2_stable2 './conjugateGradientUM -s=12 -p mmmmmmmmm' './conjugateGradientUM 12 -p mmmmmmmmm'
+Waiting on process to die
+Execution time: 25.76839721482247 seconds
+out: b''
+err: None
+Finished x86_64-555.42.02_faults-new_omim_stable_100_mmmmmmmmm_cg
+done; decision lines in /uvm-eviction/hpcs_mim_dmesg_v2.txt

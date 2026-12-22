@@ -146,6 +146,9 @@ typedef struct
     uvm_va_policy_t policy;
 
     uvm_perf_module_data_desc_t perf_modules_data[UVM_PERF_MODULE_TYPE_COUNT];
+
+    // Pinned by online MIM: its GPU root chunks are evicted last
+    bool hpcs_pinned;
 } uvm_va_range_managed_t;
 
 typedef struct

@@ -2458,6 +2458,7 @@ static vm_fault_t uvm_va_space_cpu_fault(uvm_va_space_t *va_space,
 
             // Watch out, current->mm might not be vma->vm_mm
             UVM_ASSERT(vma == uvm_va_range_vma(va_block->va_range));
+            hpcs_mim_record_cpu_fault(va_space, fault_addr);
         }
 
         // Loop until thrashing goes away.

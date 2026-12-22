@@ -660,7 +660,11 @@ static void chunk_update_lists_locked(uvm_pmm_gpu_t *pmm, uvm_gpu_chunk_t *chunk
         else if (root_chunk->chunk.state != UVM_PMM_GPU_CHUNK_STATE_FREE) {
             UVM_ASSERT(root_chunk->chunk.state == UVM_PMM_GPU_CHUNK_STATE_IS_SPLIT ||
                        root_chunk->chunk.state == UVM_PMM_GPU_CHUNK_STATE_ALLOCATED);
-            list_move_tail(&root_chunk->chunk.list, &pmm->root_chunks.va_block_used);
+            list_move_tail(&root_chunk->chunk.list,
+                           root_chunk->hpcs_pinned ? &pmm->root_chunks.hpcs_pinned : &pmm->root_chunks.va_block_used);
+        }
+        else {
+            root_chunk->hpcs_pinned = false;
         }
     }
 
@@ -1676,6 +1680,7 @@ static void chunk_start_eviction(uvm_pmm_gpu_t *pmm, uvm_gpu_chunk_t *chunk)
 
     list_del_init(&chunk->list);
     uvm_gpu_chunk_set_in_eviction(chunk, true);
+    root_chunk->hpcs_pinned = false;
 }
 
 static void root_chunk_update_eviction_list(uvm_pmm_gpu_t *pmm, uvm_gpu_chunk_t *chunk, struct list_head *list)
@@ -1692,6 +1697,8 @@ static void root_chunk_update_eviction_list(uvm_pmm_gpu_t *pmm, uvm_gpu_chunk_t 
         // eviction lists.
         UVM_ASSERT(!list_empty(&chunk->list));
 
+        if (list == &pmm->root_chunks.va_block_used && root_chunk_from_chunk(pmm, chunk)->hpcs_pinned)
+            list = &pmm->root_chunks.hpcs_pinned;
         list_move_tail(&chunk->list, list);
     }
 
@@ -1706,6 +1713,15 @@ void uvm_pmm_gpu_mark_root_chunk_used(uvm_pmm_gpu_t *pmm, uvm_gpu_chunk_t *chunk
 void uvm_pmm_gpu_mark_root_chunk_unused(uvm_pmm_gpu_t *pmm, uvm_gpu_chunk_t *chunk)
 {
     root_chunk_update_eviction_list(pmm, chunk, &pmm->root_chunks.va_block_unused);
+}
+
+void uvm_pmm_gpu_mark_root_chunk_pinned(uvm_pmm_gpu_t *pmm, uvm_gpu_chunk_t *chunk, bool pinned)
+{
+    uvm_spin_lock(&pmm->list_lock);
+    root_chunk_from_chunk(pmm, chunk)->hpcs_pinned = pinned;
+    uvm_spin_unlock(&pmm->list_lock);
+
+    root_chunk_update_eviction_list(pmm, chunk, &pmm->root_chunks.va_block_used);
 }
 
 static uvm_gpu_root_chunk_t *pick_root_chunk_to_evict(uvm_pmm_gpu_t *pmm)
@@ -1739,6 +1755,10 @@ static uvm_gpu_root_chunk_t *pick_root_chunk_to_evict(uvm_pmm_gpu_t *pmm)
     // they get mapped.
     if (!chunk)
         chunk = list_first_chunk(&pmm->root_chunks.va_block_used);
+
+    // Online MIM pins are soft: evict them only when nothing else is left
+    if (!chunk)
+        chunk = list_first_chunk(&pmm->root_chunks.hpcs_pinned);
 
     if (chunk)
         chunk_start_eviction(pmm, chunk);
@@ -2137,6 +2157,7 @@ static void init_root_chunk(uvm_pmm_gpu_t *pmm,
     chunk->type = type;
     chunk->state = initial_state;
     chunk->is_zero = is_zero;
+    root_chunk->hpcs_pinned = false;
 
     chunk_update_lists_locked(pmm, chunk);
 
@@ -3379,6 +3400,7 @@ NV_STATUS uvm_pmm_gpu_init(uvm_pmm_gpu_t *pmm)
     }
     INIT_LIST_HEAD(&pmm->root_chunks.va_block_used);
     INIT_LIST_HEAD(&pmm->root_chunks.va_block_unused);
+    INIT_LIST_HEAD(&pmm->root_chunks.hpcs_pinned);
     INIT_LIST_HEAD(&pmm->root_chunks.va_block_lazy_free);
     nv_kthread_q_item_init(&pmm->root_chunks.va_block_lazy_free_q_item, process_lazy_free_entry, pmm);
 
