@@ -22,8 +22,12 @@ NUMA_NODE=$(( REQ_NODE > MAX_NODE ? MAX_NODE : REQ_NODE ))
 use_timeout=1
 if [ $use_timeout -eq 1 ]; then
   echo $out >> $data
+  # wall time covers setup too, so placements that move data before the timed region pay for it
+  start=$(date +%s.%N)
   timeout "$TIMEOUT" numactl --cpunodebind=0 --preferred=$NUMA_NODE bash -c "$cmd" >> "$data"
-  if [ $? -eq 0 ]; then
+  rc=$?
+  echo "Wall time: $(awk "BEGIN {print $(date +%s.%N) - $start}")s" >> $data
+  if [ $rc -eq 0 ]; then
     echo "Command did not time out within $TIMEOUT seconds\n" >> $data
   else
     echo "Command timed out after $TIMEOUT seconds\n" >> $data

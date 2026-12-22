@@ -1202,6 +1202,7 @@ NV_STATUS uvm_va_range_split(uvm_va_range_t *existing_va_range,
     uvm_processor_mask_copy(&uvm_va_range_get_policy(new)->accessed_by,
                             &uvm_va_range_get_policy(existing_va_range)->accessed_by);
     uvm_processor_mask_copy(&new->uvm_lite_gpus, &existing_va_range->uvm_lite_gpus);
+    new->managed.hpcs_pinned = existing_va_range->managed.hpcs_pinned;
 
     status = uvm_va_range_split_blocks(existing_va_range, new);
     if (status != NV_OK)

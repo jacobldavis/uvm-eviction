@@ -3,6 +3,7 @@
 
 // System includes
 #include <stdio.h>
+#include <stdlib.h>
 #include <assert.h>
 #include <iostream>
 #include <stdint.h>
@@ -147,6 +148,24 @@ public:
 	      //Next, set preferred location of first (perc) bytes to host
 	      cudaMemAdvise(*a, (perc*size), cudaMemAdviseSetPreferredLocation, cudaCpuDeviceId);
 	      break;
+	    case 'p': //Split: the last HPCS_SPLIT share (default 0.5) as 'h', the rest preferred on the device and prefetched
+	    {
+	      const char *split = getenv("HPCS_SPLIT");
+	      double host = split ? atof(split) : 0.5;
+	      //device part rounded down to 2 MB
+	      std::size_t dev = (std::size_t)((1.0 - host) * size) & ~(((std::size_t)2 << 20) - 1);
+	      char *base = static_cast<char*>(*a);
+	      if (dev > 0) {
+	        CUDA_CHECK(cudaMemAdvise(base, dev, cudaMemAdviseSetPreferredLocation, 0));
+	        CUDA_CHECK(cudaMemPrefetchAsync(base, dev, 0, 0));
+	      }
+	      if (dev < size) {
+	        CUDA_CHECK(cudaMemAdvise(base + dev, size - dev, cudaMemAdviseSetPreferredLocation, cudaCpuDeviceId));
+	        CUDA_CHECK(cudaMemAdvise(base + dev, size - dev, cudaMemAdviseSetAccessedBy, 0));
+	      }
+	      printf("Allocation %d split: %.2f GB device, %.2f GB host\n", alloc_num, dev / 1073741824., (size - dev) / 1073741824.);
+	      break;
+	    }
       default:
         std::cout << "Policy flag '" << flag << "' used on allocation " << alloc_num << " is not supported.\n";
         exit(1);

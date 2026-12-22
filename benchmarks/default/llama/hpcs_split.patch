@@ -1,0 +1,33 @@
+diff --git a/ggml/src/ggml-cuda/ggml-cuda.cu b/ggml/src/ggml-cuda/ggml-cuda.cu
+index e57a2c3..c0637d7 100644
+--- a/ggml/src/ggml-cuda/ggml-cuda.cu
++++ b/ggml/src/ggml-cuda/ggml-cuda.cu
+@@ -222,6 +222,28 @@ static cudaError_t ggml_cuda_device_malloc(void ** ptr, size_t size, int device)
+     cudaError_t err;
+     if (ggml_cuda_unified_memory_enabled()) {
+         err = cudaMallocManaged(ptr, size);
++#if !defined(GGML_USE_HIP)
++        // HPCS_SPLIT: static split of buffers of 4 GB or more (the weights), the last HPCS_SPLIT share on the
++        // host (h), the rest preferred on the GPU; smaller buffers of 1 GB or more (KV cache) preferred on the GPU
++        if (err == cudaSuccess && size >= ((size_t) 1 << 30)) {
++            const char * split = getenv("HPCS_SPLIT");
++            size_t dev = size;
++            if (split != nullptr && size < ((size_t) 4 << 30)) {
++                (void) cudaMemAdvise(*ptr, size, cudaMemAdviseSetPreferredLocation, device);
++            } else if (split != nullptr) {
++                dev = (size_t) ((1.0 - atof(split)) * size) & ~(((size_t) 2 << 20) - 1);
++                char * base = (char *) *ptr;
++                if (dev > 0) {
++                    (void) cudaMemAdvise(base, dev, cudaMemAdviseSetPreferredLocation, device);
++                }
++                if (dev < size) {
++                    (void) cudaMemAdvise(base + dev, size - dev, cudaMemAdviseSetPreferredLocation, cudaCpuDeviceId);
++                    (void) cudaMemAdvise(base + dev, size - dev, cudaMemAdviseSetAccessedBy, device);
++                }
++            }
++            fprintf(stderr, "hpcs: managed buffer %.2f GB, %.2f GB preferred on device\n", size / 1e9, dev / 1e9);
++        }
++#endif
+ #if defined(GGML_USE_HIP)
+         if (err == hipSuccess) {
+             // hipMemAdviseSetCoarseGrain is an optional performance hint;

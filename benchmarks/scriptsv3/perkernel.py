@@ -26,6 +26,13 @@ APPS = {
     'ATAX':     {'allocs': 4, 'kernels': [{0, 1, 3}, {0, 2, 3}], 'switch_d': True},
     'BICG':     {'allocs': 5, 'kernels': [{0, 1, 2}, {0, 3, 4}], 'switch_d': True},
     'MVT':      {'allocs': 1, 'kernels': [{0}, {0}], 'switch_d': True},
+    # column indices, values, row offsets, x, y; the size picks the graph (run_numa.sh)
+    'pagerank': {'allocs': 5, 'policies_only': True},
+    # held out: not used while choosing the online defaults
+    'GESUMMV':  {'allocs': 5, 'policies_only': True},
+    '2DCONV':   {'allocs': 2, 'policies_only': True},
+    '3DCONV':   {'allocs': 2, 'policies_only': True},
+    'nw':       {'allocs': 2, 'policies_only': True},
 }
 TIMEOUT_FACTOR = 1.25
 PERF_TAG = 'perkernel2'

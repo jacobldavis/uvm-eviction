@@ -1,8 +1,8 @@
 #!/bin/bash
 # Online MIM v2 (knapsack gate, 64 allocations): reruns at 100% and 125%, run as root in the container
-# results go to <app>_onlinemim2_numa_pref.data; decision lines to /uvm-eviction/hpcs_mim_dmesg_v2.txt
+# results go to <app>_onlinemim2_numa_pref.data; decision lines to /uvm-eviction/mim_dmesg/hpcs_mim_dmesg_v2.txt
 cd /uvm-eviction/benchmarks/scriptsv3
-OUT=/uvm-eviction/hpcs_mim_dmesg_v2.txt
+OUT=/uvm-eviction/mim_dmesg/hpcs_mim_dmesg_v2.txt
 ON="--driver faults-new --driver-arg hpcs_online_mim=1 --tag onlinemim2 --skip-baseline"
 
 dmesg -C

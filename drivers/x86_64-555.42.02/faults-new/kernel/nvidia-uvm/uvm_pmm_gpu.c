@@ -164,7 +164,6 @@
 #include "uvm_api.h"
 #include "uvm_gpu.h"
 #include "uvm_pmm_gpu.h"
-#include "hpcs_mim.h"
 #include "uvm_mem.h"
 #include "uvm_mmu.h"
 #include "uvm_global.h"
@@ -1441,9 +1440,6 @@ static NV_STATUS evict_root_chunk_from_va_block(uvm_pmm_gpu_t *pmm, uvm_gpu_root
     uvm_mutex_lock(&va_block->lock);
 
     status = uvm_va_block_evict_chunks(va_block, gpu, &root_chunk->chunk, &tracker);
-    if (status == NV_OK)
-        hpcs_mim_record_eviction(uvm_va_block_get_va_space_maybe_dead(va_block), va_block->start,
-                                 uvm_gpu_chunk_get_size(&root_chunk->chunk));
 
     uvm_mutex_unlock(&va_block->lock);
 
